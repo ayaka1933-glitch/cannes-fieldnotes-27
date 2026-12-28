@@ -1,0 +1,31 @@
+.jury-members.jp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3.8rem);margin-top:1rem}
+.jury-members .jp-card{display:grid;grid-template-columns:clamp(70px,9vw,115px) minmax(0,1fr);column-gap:clamp(.8rem,2vw,1.4rem);align-content:start;align-items:center;padding-block:1.1rem}
+.jp-card .jp-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 35%;border-radius:3px;background:#eae6df}
+.jp-card .jp-heading h3{margin:.1rem 0 .3rem;line-height:1.12;font-size:clamp(1.25rem,2.2vw,1.8rem);letter-spacing:-.035em;overflow-wrap:anywhere}
+.jp-card .jury-chair{display:block;margin:0 0 .4rem;font-size:.84rem}
+.jp-card .jp-heading b,.jp-card .jp-heading small{display:block;line-height:1.45}
+.jp-card .jp-heading b{font-size:.96rem;color:#372732}.jp-card .jp-heading small{font-size:.93rem;color:#60565c}
+.jp-card .jp-heading:first-child,.jp-card .jp-bio,.jp-card .jp-links{grid-column:1/-1}
+.jury-members .jp-card .jp-bio{color:#332c30;line-height:1.78;margin:.75rem 0 0}
+.jp-links{display:flex;flex-wrap:wrap;gap:0 .85rem;align-items:center}
+.jp-links a,.jp-panel a{color:#88223c;text-underline-offset:.19em}
+.jp-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem}
+.jp-photo-note{color:#635a5e;font-size:.82rem}
+.jp-panel{margin:1rem 0;max-width:32rem}
+.jp-panel img{display:block;width:100%;height:auto}
+.jp-panel figcaption{font-size:.9rem;color:#554b50;padding-top:.4rem}
+@media(max-width:700px){.jury-members.jp-grid{grid-template-columns:1fr}.jury-members .jp-card{grid-template-columns:84px 1fr}}
+
+.roster-check { margin:1.4rem 0 1.2rem; }
+.roster-check h2 { margin:0 0 .5rem; font-size:clamp(1.35rem,2.8vw,2.1rem); letter-spacing:normal; }
+.roster-check p { margin:.4rem 0 1rem; max-width:60ch; }
+.roster-check table { width:min(100%,45rem); border-collapse:collapse; font-variant-numeric:tabular-nums; line-height:1.45; font-size:.97rem; }
+.roster-check caption { text-align:left; font-weight:700; padding:.2rem 0 .5rem; }
+.roster-check th,.roster-check td { text-align:left; padding:.25rem .45rem; border-bottom:1px solid #c7bebb; vertical-align:middle; }
+.roster-check thead th { background:#eee9e4; white-space:nowrap; }
+.roster-check tbody th { white-space:nowrap; }
+.roster-check a { display:inline-flex; align-items:center; min-height:44px; color:#88223c; text-underline-offset:.16em; }
+.roster-check .roster-note { color:#574c50; font-size:.94rem; margin:.7rem 0; }
+@media(max-width:440px) { .roster-check table {font-size:.88rem;} .roster-check th,.roster-check td {padding:.15rem .24rem;} }
+
+.jp-card[id] { scroll-margin-top:calc(var(--nav-space,80px) + 1rem); }

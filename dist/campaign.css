@@ -1,0 +1,90 @@
+.page-index { --poster-ink:#101b17; --ticket:#e0f69b; }
+.page-index .home-app { padding-top:clamp(12px,2.1vw,32px) }
+.summit { border-radius:14px; overflow:hidden; background:var(--poster-ink); }
+.summit-poster { isolation:isolate; overflow:hidden; position:relative; display:flex; align-items:stretch; min-height:clamp(300px,33vw,478px); background:#101c17; color:white; }
+.award-photo { position:absolute; z-index:-3; right:0; top:0; width:65%; height:100%; object-fit:cover; object-position:50% 41%; }
+.summit-poster::before { content:""; position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,#101c17 6%,#101c17 31%,rgba(16,28,23,.95) 38%,rgba(16,28,23,.67) 48%,rgba(16,28,23,0) 65%),linear-gradient(0deg,rgba(16,24,18,.55),transparent 25%); }
+.summit-poster::after { content:""; position:absolute; right:-16px; top:-30px; width:12%; height:58px; transform:rotate(27deg); border-block:7px solid #e0f69b; pointer-events:none; }
+.poster-copy { width:67%; padding:clamp(21px,3.7vw,57px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(24px,3.1vw,46px); }
+.competition-logo { display:flex; width:clamp(242px,30vw,430px); max-width:100%; min-height:44px; align-items:center; }
+.competition-logo img { display:block; width:100%; height:auto; }
+.poster-copy h1 { margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; font-weight:900; font-size:clamp(58px,6.8vw,112px); line-height:1.06; letter-spacing:-.085em; color:white; }
+.poster-copy h1 strong { font-weight:inherit; color:var(--ticket); }
+.poster-date { position:absolute; bottom:clamp(14px,2.1vw,32px); right:clamp(14px,2.1vw,32px); text-align:right; color:white; text-shadow:0 1px 7px #16150d; }
+.poster-date span,.poster-date b { display:block; }
+.poster-date span { font:700 .78rem/1.3 FieldSans,sans-serif; letter-spacing:.12em; }
+.poster-date b { font:700 clamp(1.1rem,2.4vw,2.25rem)/1.16 FieldSans,sans-serif; letter-spacing:-.045em; }
+.mission-strip { display:grid; grid-template-columns:auto 1fr auto; gap:clamp(15px,2.8vw,42px); align-items:center; padding:clamp(16px,1.7vw,26px) clamp(18px,3.7vw,57px); background:var(--ticket); color:var(--poster-ink); }
+.mission-when h2,.mission-brief h3,.mission-brief p { margin:0; }
+.mission-when { padding-right:clamp(14px,2.3vw,34px); border-right:1px solid #9caf78; }
+.mission-when h2 { font-size:1rem; line-height:1.4; }
+.mission-when>span { font:700 .84rem/1.4 FieldSans,sans-serif; letter-spacing:.05em; }
+.mission-brief p { display:flex; gap:10px; font-size:.85rem; font-weight:700; line-height:1.45; }
+.mission-brief h3 { font-size:clamp(20px,2.25vw,33px); line-height:1.35; margin-top:3px; letter-spacing:-.04em; }
+.mission-start { display:inline-flex; align-items:center; justify-content:center; padding:10px 20px; min-height:48px; background:#14271e; color:white; font-weight:700; border-radius:7px; white-space:nowrap; }
+.week-desk { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; margin-top:16px; }
+.reading-tile,.race-clock { display:flex; align-items:center; gap:clamp(12px,1.8vw,26px); border:1px solid #cbd5ca; border-radius:9px; background:white; overflow:hidden; min-height:100px; }
+.reading-tile img { width:36%; align-self:stretch; object-fit:cover; height:clamp(110px,11vw,155px); }
+.reading-tile>div { min-width:0; padding:8px 10px 8px 0; }
+.week-desk small { display:block; font-size:.87rem; font-weight:700; color:#47594c; line-height:1.45; }
+.reading-tile strong { display:block; font:700 clamp(20px,2.7vw,42px)/1.12 FieldSans,sans-serif; letter-spacing:-.055em; margin-top:4px; overflow-wrap:anywhere; }
+.race-clock { background:#eaf0e7; justify-content:space-between; padding:clamp(14px,2vw,30px); }
+.race-clock strong { display:inline-block; font:700 clamp(38px,4.3vw,64px)/1 FieldSans,sans-serif; letter-spacing:-.065em; font-variant-numeric:tabular-nums; }
+#count-unit { font-weight:700; margin-left:.25em; }
+.clock-link { border-bottom:1px solid #748579; color:#244a35; font-size:.9rem; font-weight:700; }
+.training-record:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--field-rule); margin-top:26px; }
+.training-record a { text-decoration:underline; text-underline-offset:4px; font-weight:700; }
+.training-record progress { width:min(180px,32vw); height:8px; accent-color:#22613e; }
+.week-check:not([hidden]) { display:inline-flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; padding:3px 10px; border-radius:5px; border:1px solid #b3c6ab; background:#fff; }
+.week-check:has(input:checked) { background:#d9f0be; }
+.week-check input { width:18px; height:18px; accent-color:#235b3b; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .award-photo { animation:award-reveal .85s ease-out both; }
+  @keyframes award-reveal { from { opacity:.62; transform:scale(1.028) } to { opacity:1; transform:scale(1) } }
+  .mission-start,.reading-tile,.race-clock { transition:background-color .18s,box-shadow .18s; }
+  .mission-start:hover { background:#284d38; }
+  .reading-tile:hover,.race-clock:hover { box-shadow:0 3px 12px #16312720; }
+}
+@media(max-width:760px) {
+  .summit { border-radius:9px; }
+  .summit-poster { min-height:clamp(215px,47vw,325px); }
+  .poster-copy { width:80%; padding:20px 15px; gap:20px; }
+  .competition-logo { width:clamp(194px,49vw,310px); min-height:44px; }
+  .poster-copy h1 { font-size:clamp(41px,9vw,68px); line-height:1.1; }
+  .award-photo { width:76%; object-position:52% 45%; }
+  .summit-poster::before { background:linear-gradient(90deg,#101c17 0%,rgba(16,28,23,.94) 17%,rgba(16,28,23,.72) 33%,rgba(16,28,23,.09) 71%),linear-gradient(180deg,rgba(13,25,15,.4),transparent 31%,transparent 78%,rgba(13,25,15,.6)); }
+  .summit-poster::after { height:35px; top:-23px; }
+  .poster-date { bottom:11px; right:10px; }
+  .poster-date span { font-size:.65rem; }
+  .poster-date b { font-size:.8rem; }
+  .mission-strip { grid-template-columns:minmax(0,1fr) auto; gap:9px 12px; padding:15px; }
+  .mission-when { grid-column:1/-1; display:flex; align-items:baseline; gap:9px; border:0; padding:0; }
+  .mission-when h2 { font-size:.99rem; }
+  .mission-when>span { font-size:.76rem; }
+  .mission-brief h3 { font-size:clamp(17px,4.5vw,24px); }
+  .mission-brief p { gap:7px; font-size:.8rem; flex-wrap:wrap; }
+  .mission-start { min-height:46px; padding:9px 12px; font-size:.87rem; }
+  .week-desk { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:8px; margin-top:9px; }
+  .reading-tile { display:block; min-height:0; }
+  .reading-tile img { display:block; width:100%; height:65px; }
+  .reading-tile>div { padding:8px 10px 10px; }
+  .reading-tile strong { font-size:1.08rem; }
+  .week-desk small { font-size:.78rem; }
+  .race-clock { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; min-height:0; padding:10px; }
+  .race-clock strong { font-size:clamp(34px,9.7vw,55px); }
+  .clock-link { font-size:.76rem; }
+}
+@media(max-width:760px) {
+  .mission-strip { position:relative; display:block; padding:13px 14px; }
+  .mission-when { justify-content:flex-start; }
+  .mission-when h2,.mission-when>span,.mission-start { white-space:nowrap; }
+  .mission-brief { margin-top:7px; padding-right:100px; }
+  .mission-brief p { display:block; }
+  .mission-brief p span { display:inline-block; margin-right:7px; white-space:nowrap; }
+  .mission-start { position:absolute; right:13px; bottom:14px; }
+  .award-photo { width:70%; object-position:44% 45%; }
+}
+@media(max-width:320px) {
+  .mission-brief { padding-right:0; }
+  .mission-start { position:static; margin-top:8px; }
+}

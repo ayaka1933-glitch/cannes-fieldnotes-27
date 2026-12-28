@@ -1,0 +1,28 @@
+.report23 {max-width:1120px; padding-block:clamp(24px,5vw,64px) 64px}
+.report23 h1,.report23 h2,.report23 h3,.report23 p {margin:0}
+.report23 p {line-height:1.85}
+.report23 .kicker {color:#98253c;font-size:.8rem;font-weight:750;letter-spacing:.07em}
+.report-intro {margin:35px 0 32px;border-bottom:2px solid;padding-bottom:24px}
+.report-intro h1 {margin:.2em 0 .35em;font-size:clamp(2.55rem,6.8vw,5.25rem);line-height:1.14;letter-spacing:-.055em}
+.report-intro > p:last-child,.report-notes p,.report-exercise p,.report-sources p {max-width:52em}
+.report-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,54px)}
+.report-pair h2 {margin:.15em 0 .5em;font-size:clamp(1.45rem,2.6vw,2.2rem);line-height:1.2}
+.report-slide {display:block;background:#202020;color:white;text-decoration:none}
+.report-slide img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#edeae4}
+.report-slide span {display:block;padding:8px 12px;font-size:.85rem;font-weight:bold}
+.report-slide:focus-visible,.report-slide:hover {outline:3px solid #a3223e;outline-offset:3px}
+.report-pair h3 {margin:18px 0 8px;font-size:1.2rem}
+.report-notes,.report-exercise,.report-others,.report-sources {margin-top:clamp(30px,5vw,64px)}
+.report-exercise {padding:clamp(18px,3vw,36px);background:#eee7df;border-left:4px solid #a3223e}
+.report23 section>h2,.report-exercise h2 {font-size:clamp(1.35rem,3vw,2rem);margin:0 0 12px;line-height:1.45}
+.report23 .report-byline {font-size:.84rem;color:#59504f;margin-top:8px}
+.report-others details {border-top:1px solid #afa7a1}
+.report-others details:last-child {border-bottom:1px solid #afa7a1}
+.report-others summary {padding:15px 4px;font-weight:700;cursor:pointer}
+.report-others summary span {font-size:.8rem;margin-inline-start:.9em;font-weight:400}
+.report-others details div {padding:0 12px 22px;max-width:52em}
+.report-others details p+p {margin-top:8px}
+.report23 .work-titles {font-weight:650}
+.report-sources {border-top:2px solid;padding-top:20px;font-size:.88rem}
+.report-sources a {display:inline-block;padding-block:8px}
+@media(max-width:700px){.report-pair{grid-template-columns:1fr;gap:32px}.report-intro{margin-top:26px}.report-intro p,.report-pair p{font-size:.97rem}}

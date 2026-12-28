@@ -1,0 +1,184 @@
+.home-app {
+  --berry: #66203a;
+  --blush: #f7c7d2;
+  --line: #d9d2ce;
+  padding-block: clamp(22px, 4vw, 60px) 24px;
+  color: #251e21;
+}
+.home-heading, .feature-actions, .week-meta, .festival-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home-heading { margin-bottom: 15px; }
+.home-heading h1, .home-heading h2 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+.home-heading h1 { font-size: clamp(30px, 4.25vw, 66px); }
+.home-heading h2 { font-size: clamp(22px, 2.5vw, 39px); }
+.home-heading a, .festival-info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: .86rem;
+  gap: 8px;
+}
+.week-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--berry);
+  color: white;
+}
+.feature-copy {
+  background: linear-gradient(125deg, #762e4a, #50172c);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 26px;
+  padding: clamp(24px, 4.4vw, 70px);
+}
+.week-meta {
+  justify-content: flex-start;
+  margin: 0;
+  color: var(--blush);
+  font: 700 .93rem/1.1 FieldSans, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+}
+.week-meta span + span { border-left: 1px solid #ce9daf; padding-left: 12px; }
+.feature-copy h2 {
+  margin: 0;
+  max-width: 15em;
+  color: white;
+  font-size: clamp(27px, 3.45vw, 58px);
+  line-height: 1.26;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.feature-actions { justify-content: flex-start; flex-wrap: wrap; color: #ffe3eb; font-size: .86rem; }
+.primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px;
+  min-height: 46px;
+  border-radius: 24px;
+  padding: 8px 19px;
+  background: var(--blush);
+  color: #3d1221;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.feature-image, .home-library a { position: relative; isolation: isolate; overflow: hidden; color: white; }
+.feature-image img, .home-library img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feature-image::before, .home-library a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #22131bdc, #22131b00 75%);
+}
+.feature-image {
+  min-height: 260px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 44px);
+}
+.feature-image strong { display: block; font: 700 clamp(22px, 2.9vw, 47px)/1.1 FieldSans, sans-serif; letter-spacing: -.045em; }
+.feature-image small, .home-library small { font-size: .82rem; font-weight: 700; }
+.feature-image > span { font-size: 1.5rem; }
+.home-section { margin-top: clamp(32px, 5vw, 76px); }
+.home-shortcuts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.quick-action img { width: clamp(52px, 5vw, 78px); height: 66px; border-radius: 6px; object-fit: cover; }
+.quick-action b, .quick-action small { display: block; }
+.quick-action b { line-height: 1.35; font-size: clamp(15px,1.15vw,20px); }
+.quick-action small { color: #65575c; line-height: 1.5; margin-top: 4px; font-size: .77rem; }
+.quick-action > span { margin-left: auto; color: var(--berry); }
+.home-library { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.home-library a { display: flex; align-items: flex-end; min-height: 220px; aspect-ratio: 1.55; border-radius: 12px; padding: 20px; }
+.home-library h3 { margin: 4px 0 0; font-size: clamp(20px,2.1vw,34px); line-height: 1.3; color: white; }
+.home-app a:focus-visible { outline: 3px solid #c44d79; outline-offset: 3px; }
+.feature-image:focus-visible { outline-offset: -4px !important; }
+.festival-info { border-top: 1px solid var(--line); margin-top: 35px; padding-top: 12px; }
+.festival-info img { width: 96px; background: #261d21; border-radius: 4px; padding: 7px; }
+.track-photo { width: 64px; height: 48px; border-radius: 6px; object-fit: cover; vertical-align: middle; margin: 0 12px 0 0; }
+.calendar-layout { overflow: hidden; border: 1px solid #dbd1d5; border-radius: 16px; }
+.calendar-controls select, .calendar-controls button { border-color: #d8cdd1; border-radius: 20px; }
+.calendar-controls select { color: #541c32; font-weight: 800; }
+.calendar-week { border-top-color: #ebe6e7; }
+.calendar-session, .calendar-session[aria-pressed="true"], .calendar-event:not([aria-pressed="true"]) {
+  color: #36252c; background: white; box-shadow: none; border-radius: 6px;
+}
+.calendar-session:hover { background: #f7f1f3; }
+.calendar-session .calendar-task {
+  margin: 2px 4px 3px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border-left: 3px solid #bd8296;
+  color: #522c39; background: #f3e7eb;
+}
+.calendar-session[aria-pressed="true"] .calendar-task { background: #6b263e; color: white; border-color: #c56687; }
+.calendar-event .calendar-task { background: #f4eab7; border-color: #9b771f; color: #493c12; }
+.agenda-picture { height: clamp(100px, 12vw, 166px); margin-bottom: 15px; overflow: hidden; border-radius: 9px; background: #dfd5d9; }
+.agenda-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+@media (max-width: 1000px) {
+  .home-shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 670px) {
+  .home-heading { margin-bottom: 8px; }
+  .home-heading a { font-size: .79rem; }
+  .week-feature { grid-template-columns: 1fr; border-radius: 13px; }
+  .feature-copy { padding: 19px 20px 21px; gap: 12px; }
+  .feature-copy h2 { font-size: clamp(25px, 6.5vw, 34px); }
+  .week-meta { font-size: .79rem; }
+  .feature-image { min-height: 118px; padding: 14px 20px; }
+  .feature-image::before { background: linear-gradient(90deg,#20171bcf,transparent 94%),linear-gradient(0deg,#20171b6b,transparent); }
+  .home-shortcuts { gap: 7px; }
+  .quick-action { position: relative; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 0 10px; overflow: hidden; }
+  .quick-action img { width: 100%; height: clamp(52px,14vw,88px); border-radius: 0; object-position: center 39%; }
+  .quick-action div { padding: 0 9px; }
+  .quick-action small { font-size: .73rem; }
+  .quick-action > span { display: none; }
+  .home-library { grid-template-columns: 1fr; gap: 10px; }
+  .home-library a { min-height: 0; aspect-ratio: 2.45; }
+  .home-library h3 { font-size: 23px; }
+  .festival-info { flex-wrap: wrap; gap: 6px; }
+  .track-photo { width: 44px; height: 38px; margin-right: 7px; }
+}
+.home-heading h1, .home-heading h2, .home-heading a, .week-meta span,
+.primary-action, #home-duration { white-space: nowrap; }
+.feature-actions, .week-meta { align-self: stretch; }
+.feature-image > div { flex: 1; min-width: 0; }
+.feature-copy h2 { width: 100%; }
+.festival-info img { background: transparent; padding: 0; }
+@media (max-width: 370px) {
+  .home-heading h2 { font-size: 21px; }
+  .home-heading a { gap: 3px; }
+}

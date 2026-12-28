@@ -1,0 +1,105 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-index .summit-poster .award-photo {
+    transform: translate3d(0, var(--photo-drift, 0px), 0) scale(var(--photo-scale, 1));
+    transform-origin: 50% 38%;
+    animation: photo-aperture 920ms cubic-bezier(.16,.78,.22,1) both;
+  }
+  .page-index .poster-copy h1 {
+    animation: none;
+    transform: translate3d(0, var(--title-drift, 0px), 0);
+  }
+  .page-index .poster-copy h1 span,
+  .page-index .poster-copy h1 strong {
+    animation: title-line 640ms cubic-bezier(.16,.78,.22,1) both;
+  }
+  .page-index .poster-copy h1 strong { animation-delay: 120ms; }
+  .page-index .mission-strip { position: relative; }
+  .page-index .mission-strip::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+    pointer-events: none; background: #f6c7a4; transform-origin: left center;
+    transform: scaleX(var(--cover-passed, 0));
+  }
+  .page-index .motion-arrival .home-heading {
+    animation: section-arrival 500ms cubic-bezier(.19,.76,.22,1);
+  }
+  .page-index .motion-arrival .quick-action,
+  .page-index .motion-arrival .home-library a,
+  .page-index .week-desk.motion-arrival > a {
+    animation: tile-arrival 580ms cubic-bezier(.2,.75,.24,1) backwards;
+  }
+  .page-index .motion-arrival .quick-action:nth-child(even),
+  .page-index .motion-arrival .home-library a:nth-child(2),
+  .page-index .week-desk.motion-arrival > a:nth-child(2) { animation-delay: 75ms; }
+  .page-index .home-section.motion-arrival .home-library img {
+    animation: library-aperture 750ms cubic-bezier(.2,.75,.24,1) both;
+  }
+  .page-index .motion-arrival a:focus-visible { animation: none; }
+
+  @keyframes photo-aperture {
+    from { clip-path: inset(0 0 10% 0); opacity: .68; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+  @keyframes title-line {
+    from { clip-path: inset(0 0 95% 0); transform: translateY(.24em); }
+    to { clip-path: inset(-.12em); transform: none; }
+  }
+  @keyframes section-arrival {
+    from { transform: translateY(12px); }
+    to { transform: none; }
+  }
+  @keyframes tile-arrival {
+    from { opacity: .74; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes library-aperture {
+    from { clip-path: inset(0 7% 0 0); transform: scale(1.04); }
+    to { clip-path: inset(0); transform: none; }
+  }
+}
+
+/* The cover and its practice button share a short, reversible scroll scene. */
+.stage-print,.stage-shutters,.stage-caption { display:none; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .summit.has-stage {
+    --stage-run:clamp(210px,43vh,375px);
+    overflow:visible;
+    position:relative;
+  }
+  .summit.has-stage::after { content:""; display:block; height:var(--stage-run); }
+  .has-stage .stage-pin { position:sticky; top:0; z-index:1; }
+  .has-stage .summit-poster { isolation:isolate; }
+  .has-stage .summit-poster .award-photo { opacity:0; animation:none; }
+  .has-stage .summit-poster::before { z-index:0; opacity:var(--hero-shade,1); pointer-events:none; }
+  .has-stage .stage-print,.has-stage .stage-shutters { position:absolute; inset:0; display:block; pointer-events:none; }
+  .has-stage .stage-print { z-index:-3; overflow:hidden; background:radial-gradient(ellipse at 73% 45%,#643d32 0%,#321f21 42%,#191619 82%); }
+  .stage-paper { position:absolute; right:10%; top:18%; width:54%; height:65%; transform:translate3d(var(--paper-x,12%),0,0) rotate(var(--paper-angle,8deg)) scale(var(--paper-scale,.86)); }
+  .stage-paper::before { content:""; position:absolute; inset:0; background:#bf2d43; transform:translate(2%,3%) rotate(2deg); }
+  .stage-paper img { position:relative; display:block; width:100%; height:100%; object-fit:contain; background:#ede9e2; padding:5px; box-shadow:0 12px 30px #0f080958; }
+  .has-stage .stage-shutters { z-index:-2; overflow:hidden; }
+  .stage-shutters i { position:absolute; inset:0; background:#171513; transform:translate3d(0,var(--lift-one,0%),0); }
+  .stage-shutters i::before { content:""; position:absolute; inset:0 0 0 auto; width:78%; background:url("img/gold.webp") 48% 48% / cover no-repeat; }
+  .stage-shutters i:nth-child(1) { clip-path:polygon(0 0,43.15% 0,28.15% 100%,0 100%); }
+  .stage-shutters i:nth-child(2) { clip-path:polygon(43% 0,76.15% 0,61.15% 100%,28% 100%); transform:translate3d(0,var(--lift-two,0%),0); }
+  .stage-shutters i:nth-child(3) { clip-path:polygon(76% 0,100% 0,100% 100%,61% 100%); transform:translate3d(0,var(--lift-three,0%),0); }
+  .has-stage .poster-copy { position:relative; z-index:1; pointer-events:none; }
+  .has-stage .competition-logo { pointer-events:auto; }
+  .has-stage .poster-copy h1 { opacity:var(--hero-title,1); }
+  .has-stage .poster-date { z-index:2; pointer-events:none; }
+  .has-stage .stage-caption {
+    display:block; position:absolute; left:max(4%,calc((100% - 1240px)/2)); bottom:14%; z-index:2;
+    width:min(36%,590px); color:#fff; text-decoration:none;
+    opacity:var(--case-title,0); transform:translateY(var(--case-rise,20px));
+  }
+  .stage-caption[inert] { pointer-events:none; }
+  .stage-caption small,.stage-caption strong,.stage-caption span { display:block; }
+  .stage-caption small { font-size:.9rem; font-weight:700; }
+  .stage-caption strong { margin:5px 0 9px; font:700 clamp(29px,4.4vw,72px)/1 var(--display); letter-spacing:-.055em; overflow-wrap:anywhere; }
+  .stage-caption span { width:fit-content; border-bottom:1px solid currentColor; font-size:.9rem; line-height:1.65; }
+  @media(max-width:760px) {
+    .stage-shutters i::before { width:100%; background-position:50% center; }
+    .stage-paper { top:20%; right:10%; width:79%; height:49%; }
+    .has-stage .stage-caption { left:5%; width:89%; bottom:4%; }
+    .stage-caption strong { font-size:clamp(22px,6.3vw,40px); margin:3px 0; }
+    .stage-caption small,.stage-caption span { font-size:.8rem; }
+  }
+}
