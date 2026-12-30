@@ -43,9 +43,12 @@
 .world-years { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); }
 .world-years a { padding:0; }
 .practice-ref { display:inline-flex; align-items:center; min-height:44px; font-size:.95rem; font-weight:700; color:#84243a; text-underline-offset:4px; }
-.world-year { scroll-margin-top:6rem; }
+/* Leave room for the year tabs and their bottom gap on direct links.
+   reading.css already reserves the fixed header via scroll-padding. */
+.world-archive .world-year { scroll-margin-top:calc(49px + 24px); }
 @media(max-width:700px) {
   .world-years { grid-template-columns:repeat(5,minmax(0,1fr)); }
   .world-years a { min-height:44px; }
+  .world-archive .world-year { scroll-margin-top:calc(89px + 24px); }
   .world-year h2 { overflow-wrap:anywhere; }
 }
