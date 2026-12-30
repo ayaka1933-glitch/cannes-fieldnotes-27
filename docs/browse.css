@@ -6,13 +6,14 @@
 .hub-nav a { color:#31282b; font-size:1rem; }
 .case-lane { padding-block:clamp(1.75rem,5vw,4.8rem) clamp(1.25rem,4vw,3rem); scroll-margin-top:calc(var(--nav-space,82px) + .6rem); }
 .lane-cases { background:#f0ece6; color:#282226; }
-.lane-jury { background:#211e20; color:#fffaf5; }
+#media-cases { background:#211e20; color:#fffaf5; }
+#media-cases .poster-thumb { background:#332d30; }
+#media-cases .poster-item small { color:#edb9c6; }
+#media-cases :focus-visible { outline-color:#ffc9d6; }
 .lane-heading,.lane-tools { display:flex; justify-content:space-between; gap:1rem; align-items:center; }
-.lane-heading { align-items:end; }
-.lane-heading p { margin:0 0 .35rem; font:650 clamp(.91rem,1.4vw,1.12rem)/1.3 FieldSans,Arial,sans-serif; color:#7f2941; }
-.lane-jury .lane-heading p { color:#edb9c6; }
+.lane-heading { align-items:baseline; }
 .case-lane h2 { font:750 clamp(2rem,5vw,4.5rem)/1.18 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; margin:0; letter-spacing:-.035em; color:inherit; }
-.lane-all { color:inherit; font-size:1rem; white-space:nowrap; }
+.lane-all { color:inherit; font-size:1rem; white-space:nowrap; text-decoration:underline; }
 .lane-tools { min-height:44px; margin:.8rem 0 .75rem; }
 .year-field,.lane-paging { display:flex; align-items:center; gap:.55rem; }
 .year-field { font-size:.94rem; font-weight:650; }
@@ -27,15 +28,11 @@
 .exhibit-track .poster-item { color:inherit; display:block; }
 .exhibit-track .poster-thumb { width:100%; aspect-ratio:1.7; overflow:hidden; background:#e5e0d8; }
 .exhibit-track .poster-thumb img { width:100%; height:100%; object-fit:contain; display:block; }
-.lane-jury .poster-thumb { background:#332d30; aspect-ratio:16/9; }
-.lane-jury .poster-thumb img { object-fit:cover; }
 .exhibit-track .poster-item small { display:block; margin:.85rem 0 .32rem; font-size:clamp(.91rem,1.2vw,1.05rem); color:#76223b; }
-.lane-jury .poster-item small { color:#edb9c6; }
 .exhibit-track .poster-item strong { display:block; color:inherit; font-size:clamp(1.55rem,3.1vw,2.65rem); line-height:1.05; }
 .exhibit-track .work-gist { color:#4b4245; margin-top:.45rem; font-size:1rem; }
 .lane-links { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; margin-top:1rem; padding-top:.45rem; border-top:1px solid #b9adaf; }
 .lane-links a { color:inherit; font-size:1rem; }
-.lane-jury .lane-links { border-color:#685c61; }
 .home-app .weekly-check { margin-block:clamp(2rem,5vw,4rem); padding:0; }
 .weekly-check .check-head { align-items:center; }
 .weekly-check .check-head h2 { letter-spacing:-.03em; }
@@ -48,7 +45,6 @@
 .weekly-check .check-foot { margin:0; }
 .home-app :is(#this-week,#archive-heading) { scroll-margin-top:calc(var(--nav-space,82px) + .65rem); }
 .case-hub :focus-visible,.weekly-check :focus-visible { outline:3px solid #af3159; outline-offset:-3px; }
-.lane-jury :focus-visible { outline-color:#ffc9d6; }
 
 /* Archive entrances retain the grid density of each collection. */
 .edition .teamgrid { gap:1.25rem; border:0; }
@@ -62,17 +58,19 @@
 @media (max-width:760px) {
  .exhibit-track .deck-card { flex-basis:88%; }
  .lane-heading { align-items:center; gap:.4rem; }
- .lane-heading p { font-size:.88rem; }
  .lane-paging { gap:.3rem; }
  .lane-tools { gap:.3rem; }
  .year-field { gap:.3rem; }
  .hub-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; }
- .hub-nav a { justify-content:center; font-size:.92rem; }
+ .hub-nav a { justify-content:center; font-size:clamp(.875rem,3.8vw,.9375rem); white-space:nowrap; }
  .hub-nav a+a { border-left:1px solid #cfc6c7; }
  .lane-links { gap:.15rem 1.1rem; }
  .edition .teamgrid { gap:1rem .75rem; }
 }
 @media(max-width:380px) {
+ .case-hub .hub-nav { width:100%; letter-spacing:-.025em; }
+ .case-lane h2 { font-size:clamp(1.55rem,8vw,2rem); }
+ .lane-all { font-size:.875rem; }
  .year-field { flex-wrap:wrap; }
  .year-field select { max-width:9.5rem; }
  .lane-tools { flex-wrap:wrap; }
@@ -93,12 +91,7 @@
  .ml-grid .ml-card small,.ml-grid .ml-card>span { font-size:.8rem; line-height:1.4; }
 }
 
-.lane-jury .deck-card { flex-basis:clamp(195px,23%,280px); }
-.lane-jury .poster-thumb { aspect-ratio:1; }
-.lane-jury .poster-thumb img { object-fit:cover; object-position:center 30%; }
-.lane-jury .work-gist { color:#ebe4e6; }
 .lane-briefs { background:#faf8f3; color:#272326; }
 .lane-briefs .poster-thumb { position:relative; aspect-ratio:1.95; }
 .lane-briefs .image-label { position:absolute; bottom:.45rem; left:.5rem; background:#211e20; color:white; padding:.18rem .45rem; font-size:.85rem; }
 .lane-briefs .poster-item strong { font-size:clamp(1.2rem,2.2vw,1.9rem); line-height:1.45; letter-spacing:normal; }
-@media (max-width:760px) { .lane-jury .deck-card { flex-basis:min(70%,265px); } }
