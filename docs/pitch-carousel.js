@@ -10,6 +10,24 @@
   const dialog = document.querySelector('.pitch-dialog');
   let index = 0;
 
+  // Fit all thumbnails in one desktop row or two mobile rows.
+  thumbs.style.setProperty('--total', slides.length);
+  thumbs.style.setProperty('--per-row', Math.ceil(slides.length / 2));
+
+  // Account for wrapped titles and differing thumbnail sizes without resizing on page turns.
+  if ('ResizeObserver' in window) {
+    const fit = new ResizeObserver(() => {
+      if (dialog.open || !slot.contains(viewer)) return;
+      const top = stage.getBoundingClientRect().top + window.scrollY;
+      const reserved = Math.ceil(top + thumbs.getBoundingClientRect().height + 12);
+      viewer.style.setProperty('--pitch-reserved', reserved + 'px');
+    });
+    fit.observe(document.querySelector('.pitch-title'));
+    fit.observe(document.querySelector('.pitch-meta'));
+    fit.observe(viewer.querySelector('.pitch-tools'));
+    fit.observe(thumbs);
+  }
+
   // Keep the original figures and full-size links as the no-script version.
   const selectors = slides.map((slide, i) => {
     const button = document.createElement('button');
