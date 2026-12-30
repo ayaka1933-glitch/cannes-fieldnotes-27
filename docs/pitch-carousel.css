@@ -75,3 +75,7 @@ html:has(.pitch-dialog[open]) { overflow:hidden; }
   .pitch-meta { column-gap:.35rem; }
   .pitch-title nav .pitch-source { padding-inline:.65rem; }
 }
+@media (max-width:360px) {
+  .media-2026 .pitch-title h1 { font-size:1.48rem; }
+  .media-2026 .pitch-title nav a { font-size:.8rem; }
+}
