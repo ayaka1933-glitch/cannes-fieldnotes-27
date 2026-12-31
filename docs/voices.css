@@ -1,13 +1,13 @@
 .page-voices .directory > section[id] { scroll-margin-top:0; }
-.international-list {
+.story-list {
   display:grid;
   gap:2.2rem clamp(24px,3vw,48px);
   margin:0;
   padding:0;
   list-style:none;
 }
-.international-list a { display:block; height:100%; color:var(--field-ink); text-decoration:none; }
-.international-list img {
+.story-list a { display:block; height:100%; color:var(--field-ink); text-decoration:none; }
+.story-list img {
   display:block;
   width:100%;
   aspect-ratio:16/10;
@@ -26,7 +26,7 @@
   color:var(--field-muted);
 }
 .article-meta strong { color:var(--press-red); }
-.international-list h3 {
+.story-list h3 {
   display:flex;
   align-items:baseline;
   justify-content:space-between;
@@ -35,12 +35,27 @@
   font:700 clamp(1.1rem,1.6vw,1.4rem)/1.45 var(--display);
   letter-spacing:-.025em;
 }
-.international-list h3 span { color:var(--press-red); font-size:1.1em; }
-.international-list a:is(:hover,:focus-visible) h3 { color:var(--press-red); text-decoration:underline; text-underline-offset:.2em; }
-.international-list p { margin:0; color:var(--field-muted); line-height:1.5; font-size:.88rem; }
+.story-list h3 span { color:var(--press-red); font-size:1.1em; }
+.story-list a:is(:hover,:focus-visible) h3 { color:var(--press-red); text-decoration:underline; text-underline-offset:.2em; }
+.story-list p { margin:0; color:var(--field-muted); line-height:1.5; font-size:.88rem; }
 @media (min-width:700px) {
-  .international-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .story-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:480px) {
   .article-meta { font-size:.75rem; gap:.18rem .6rem; }
 }
+
+#watch-media .story-list img { aspect-ratio:772/351; object-fit:contain; }
+.story-topics { display:flex; flex-wrap:wrap; gap:.5rem; }
+.story-topics a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.45rem .85rem;
+  border:1px solid var(--field-rule);
+  color:var(--field-ink);
+  font-size:.92rem;
+  text-decoration:none;
+}
+.story-topics a:is(:hover,:focus-visible) { color:var(--press-red); border-color:currentColor; }
+.session-note { margin:1.5rem 0 0; font-size:.92rem; }
